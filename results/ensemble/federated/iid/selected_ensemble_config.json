@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "experiment": "federated_ensemble",
+  "stage": "F3",
+  "setting": "FedAvg-IID",
+  "created_at": "2026-11-18T20:08:24.922682+06:00",
+  "selection_data_split": "validation_only",
+  "validation_samples": 1848,
+  "validation_class_counts": {
+    "0": 989,
+    "1": 859
+  },
+  "class_mapping": {
+    "0": "Non-Cancer",
+    "1": "Cancer"
+  },
+  "probability_class_index": 1,
+  "model_order": [
+    "mobilenet",
+    "densenet",
+    "efficientnet"
+  ],
+  "checkpoint_provenance": {
+    "MobileNetV3-Large": {
+      "checkpoint": "models/federated/iid/mobilenet_v3_fedavg_iid_full_best.pth",
+      "sha256": "db79a68c33d99bb91530673fdee94cb7a692f88b1ffb28d67b50355d4647c6c5",
+      "resolved_best_round": 31,
+      "round_field_used": "best_round",
+      "checkpoint_declared_architecture": "MobileNetV3-Large",
+      "architecture_metadata_mismatch": false,
+      "strict_state_dict_load_confirmed_by_f2_log": true,
+      "alignment_passed": true,
+      "predictions_generated": 1848,
+      "inference_seconds": 70.73957950000113
+    },
+    "DenseNet121": {
+      "checkpoint": "models/federated/iid/densenet121_fedavg_iid_full_best.pth",
+      "sha256": "d5889df6e74ef0f0d7962883e9874375503a1b23f4362248d11bf9b5d83ff9ed",
+      "resolved_best_round": 29,
+      "round_field_used": "best_round",
+      "checkpoint_declared_architecture": "DenseNet121",
+      "architecture_metadata_mismatch": false,
+      "strict_state_dict_load_confirmed_by_f2_log": true,
+      "alignment_passed": true,
+      "predictions_generated": 1848,
+      "inference_seconds": 51.83676589999959
+    },
+    "EfficientNet-B4": {
+      "checkpoint": "models/federated/iid/efficientnet_b4_fedavg_iid_full_best.pth",
+      "sha256": "5f725caffb7dd7aa0354f8ba8f6e3eb6fbc13103ce882b670217c5d26aa2d85c",
+      "resolved_best_round": 44,
+      "round_field_used": "best_round",
+      "checkpoint_declared_architecture": "EfficientNet-B4",
+      "architecture_metadata_mismatch": false,
+      "strict_state_dict_load_confirmed_by_f2_log": true,
+      "alignment_passed": true,
+      "predictions_generated": 1848,
+      "inference_seconds": 57.033456999997725
+    }
+  },
+  "source_validation_manifest": "results/clean_split_manifests/validation_clean.csv",
+  "source_validation_manifest_sha256": "f33cbbeb1442f1d2f439b1c9e279ccc66421f03bcadf91bb00031e42fe4e8fa3",
+  "source_f2_predictions": "results/ensemble/federated/iid/validation_predictions.csv",
+  "source_f2_predictions_sha256": "e3eb311bb90dbb5d0e3f231b62aefb5f2b98f8a373941af284073edb6e344da0",
+  "source_f2_metadata_sha256": "037162e7130ffea4da6bc0aea4694a2263b377ffbf1979f751e46ee11ad0355d",
+  "source_f2_metadata_architecture_warning_present": false,
+  "thresholds": {
+    "individual_models": 0.5,
+    "equal_soft_voting": 0.5,
+    "hard_voting_per_model": 0.5,
+    "weighted_soft_voting": 0.5
+  },
+  "weighted_soft_voting": {
+    "weight_order": [
+      "mobilenet",
+      "densenet",
+      "efficientnet"
+    ],
+    "weights": {
+      "mobilenet": 0.5,
+      "densenet": 0.5,
+      "efficientnet": 0.0
+    },
+    "validation_f1": 0.9393939393939394,
+    "candidate_id": 13,
+    "number_of_candidates": 16,
+    "search_grid": "All nonnegative 0.25-step sum-to-one triples (15), plus exact equal weights (1).",
+    "selection_metric": "validation_F1",
+    "weight_tie_breaker": "minimum squared distance from (1/3,1/3,1/3), then lexicographic",
+    "threshold_tuning_performed": false
+  },
+  "selected_ensemble_method": "weighted_soft_voting",
+  "method_selection_rule": "Highest validation F1 among equal_soft_voting, hard_voting, and weighted_soft_voting; ties prefer equal, then hard, then weighted.",
+  "hard_voting_probability_metrics": "not_applicable",
+  "validation_caveat": "The base federated checkpoints were selected using validation performance. Ensemble weights and method are also selected on this validation split; therefore these validation scores are selection results, not independent final performance estimates. The held-out test split must be used once with this frozen configuration for final evaluation.",
+  "frozen_for_test_evaluation": true
+}

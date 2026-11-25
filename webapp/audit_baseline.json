@@ -1,0 +1,21 @@
+{
+  "hashes": {
+    "models/densenet121_best.pth": "9888f5f5fa251a66578d4f0ad33fe1b0f56136070192799808042b0c379d44ee",
+    "models/efficientnet_b4_best.pth": "af78655dd95b8caa423468bf7756298b250c95ec88017b2e54508ca0b0ffb867",
+    "models/federated/iid/densenet121_fedavg_iid_full_best.pth": "d5889df6e74ef0f0d7962883e9874375503a1b23f4362248d11bf9b5d83ff9ed",
+    "models/federated/iid/efficientnet_b4_fedavg_iid_full_best.pth": "5f725caffb7dd7aa0354f8ba8f6e3eb6fbc13103ce882b670217c5d26aa2d85c",
+    "models/federated/iid/mobilenet_v3_fedavg_iid_full_best.pth": "db79a68c33d99bb91530673fdee94cb7a692f88b1ffb28d67b50355d4647c6c5",
+    "models/federated/noniid/densenet121_fedavg_noniid_full_best.pth": "8629a358bc22742e8600345d71759d0068af14571b7c30ced6488d4b5e1c9f0a",
+    "models/federated/noniid/efficientnet_b4_fedavg_noniid_full_best.pth": "3f6c663aec57e7c6fcb83be01be27c8ff5b56dcdf81ad83d36be20e55aed15c1",
+    "models/federated/noniid/mobilenet_v3_fedavg_noniid_full_best.pth": "8b270c7b2117b096003b3474e4f4b14d9fc2a043d574c6e0d587cdf14c9a43b6",
+    "models/mobilenet_v3_best.pth": "e7ae23fb8764db1743d111e88f58be02c05dcbbffc210cdc8eb693363fddcb25",
+    "results/ensemble/centralized/selected_ensemble_config.json": "225d954ac8baac07d37ff88c908bdb14ee0860662f917ebf8e9f417e7292881a",
+    "results/ensemble/federated/iid/selected_ensemble_config.json": "426ebf5d5386d52c7fa2c79641ef9aa879c1071acc729502b0072be5ee9b10b5",
+    "results/ensemble/federated/noniid/selected_ensemble_config.json": "c5fcb170c04303dd6626d9205bc2fbfc299d8afcd4729daaecf2e98e85e4b7bf",
+    "src/models.py": "43819cd4331861cf0f59f2dc18d808de75123ff47cbbfcd385a6d675d8148655",
+    "src/preprocessing.py": "e02f7cb59c840f61b7480b4d32afffd277d4088d1ea8d6d840336d9cc1f3468f",
+    "src/xai/__init__.py": "4bf0b929238e5c7c04df7ce35aed0d3b84a9050dd1b214fb28271bb554efa1df",
+    "src/xai/gradcam.py": "6cc38d41a49a000d3b12c0fcd321f44b43f2fffad62768e5bb115c0934e1b912"
+  },
+  "samples": {}
+}

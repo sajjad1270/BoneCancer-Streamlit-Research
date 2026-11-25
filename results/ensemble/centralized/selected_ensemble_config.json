@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-17T18:16:52.735213+06:00",
+  "experiment": "centralized_ensemble",
+  "selection_data_split": "validation_only",
+  "validation_samples": 1848,
+  "class_mapping": {
+    "0": "Non-Cancer",
+    "1": "Cancer"
+  },
+  "probability_class_index": 1,
+  "model_order": [
+    "mobilenet",
+    "densenet",
+    "efficientnet"
+  ],
+  "checkpoint_provenance": {
+    "MobileNetV3": {
+      "filename": "mobilenet_v3_best.pth",
+      "sha256": "e7ae23fb8764db1743d111e88f58be02c05dcbbffc210cdc8eb693363fddcb25",
+      "saved_epoch": 19
+    },
+    "DenseNet121": {
+      "filename": "densenet121_best.pth",
+      "sha256": "9888f5f5fa251a66578d4f0ad33fe1b0f56136070192799808042b0c379d44ee",
+      "saved_epoch": 15
+    },
+    "EfficientNet-B4": {
+      "filename": "efficientnet_b4_best.pth",
+      "sha256": "af78655dd95b8caa423468bf7756298b250c95ec88017b2e54508ca0b0ffb867",
+      "saved_epoch": 19
+    }
+  },
+  "source_validation_manifest": "results\\clean_split_manifests\\validation_clean.csv",
+  "source_validation_manifest_sha256": "f33cbbeb1442f1d2f439b1c9e279ccc66421f03bcadf91bb00031e42fe4e8fa3",
+  "source_validation_predictions": "results\\ensemble\\centralized\\validation_predictions.csv",
+  "source_validation_predictions_sha256": "aa5b99fc9b1a5bc321b3ea0084df1fd6ca745c31e65fbf9afd6ea16b72fbf0a3",
+  "source_stage2_metadata_sha256": "7581c0e1c3105f0cd498d97b794dc5f5202b96569b3d617962ecc54051f1aedb",
+  "thresholds": {
+    "individual_models": 0.5,
+    "equal_soft_voting": 0.5,
+    "hard_voting_per_model": 0.5,
+    "weighted_soft_voting": 0.5
+  },
+  "weighted_soft_voting": {
+    "weight_order": [
+      "mobilenet",
+      "densenet",
+      "efficientnet"
+    ],
+    "weights": {
+      "mobilenet": 0.25,
+      "densenet": 0.5,
+      "efficientnet": 0.25
+    },
+    "validation_f1": 0.9442160892542572,
+    "candidate_id": 8,
+    "number_of_candidates": 16,
+    "search_grid": "All nonnegative 0.25-step sum-to-one triples (15), plus exact equal weights (1).",
+    "selection_metric": "validation_F1",
+    "weight_tie_breaker": "minimum squared distance from (1/3,1/3,1/3), then lexicographic",
+    "threshold_tuning_performed": false
+  },
+  "selected_ensemble_method": "weighted_soft_voting",
+  "method_selection_rule": "Highest validation F1 among equal_soft_voting, hard_voting, weighted_soft_voting; ties prefer equal, then hard, then weighted.",
+  "hard_voting_probability_metrics": "not_applicable",
+  "validation_caveat": "Base CNN checkpoints were already selected using this validation split. These scores are not independent final test estimates.",
+  "frozen_for_test_evaluation": true
+}
